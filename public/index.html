@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encurtador de links</title>
+  <meta name="description" content="Transforme links enormes em endereços curtos e acompanhe quantas pessoas clicaram.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>Links longos ficam curtos aqui.</h1>
+      <p class="lead">Cole o endereço, receba um link enxuto e veja quantas pessoas clicaram.</p>
+    </header>
+
+    <form id="form" class="shorten" novalidate>
+      <label for="url">Link original</label>
+      <input id="url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="https://exemplo.com/um/caminho/bem/comprido?com=parametros" required>
+
+      <div class="row">
+        <div class="alias">
+          <label for="alias">Apelido (opcional)</label>
+          <div class="alias-field">
+            <span id="host-prefix" aria-hidden="true"></span>
+            <input id="alias" name="alias" type="text" autocomplete="off" spellcheck="false" maxlength="30" placeholder="meu-link">
+          </div>
+        </div>
+        <button type="submit" id="submit">Encurtar link</button>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <p class="original" id="result-original"></p>
+      <div class="short-row">
+        <a id="result-short" class="short" target="_blank" rel="noopener"></a>
+        <button type="button" id="copy" class="secondary">Copiar</button>
+      </div>
+    </section>
+
+    <section class="history" aria-labelledby="history-title">
+      <div class="history-head">
+        <h2 id="history-title">Seus links</h2>
+        <button type="button" id="refresh" class="text">Atualizar cliques</button>
+      </div>
+      <p id="empty" class="empty">Nenhum link por aqui ainda. Encurte o primeiro acima.</p>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Os links ficam salvos neste navegador para você acompanhar os cliques.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "encurtador-de-links",
+  "version": "1.0.0",
+  "description": "Encurtador de links com contador de cliques, feito com Node.js, Express e SQLite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "keywords": ["url-shortener", "encurtador", "nodejs", "express", "sqlite"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1"
+  }
+}

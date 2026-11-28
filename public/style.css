@@ -1,0 +1,198 @@
+:root {
+  --paper: #e8eef2;
+  --ink: #14283c;
+  --muted: #566b7d;
+  --line: #bccad5;
+  --field: #f6f9fb;
+  --marker: #f5c02e;
+  --danger: #a3262a;
+  --focus: #1c5fd4;
+  --sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101c28;
+    --ink: #e6eef5;
+    --muted: #93a7b8;
+    --line: #2b3d4e;
+    --field: #172636;
+    --marker: #f5c02e;
+    --danger: #ff8b8f;
+    --focus: #7db0ff;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light dark; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  width: min(100% - 2.5rem, 44rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 5.5rem) 0 3rem;
+  flex: 1;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+h2 { font-size: 1.25rem; margin: 0; font-weight: 800; letter-spacing: -0.01em; }
+
+.lead { color: var(--muted); margin: 0 0 2.5rem; max-width: 34rem; }
+
+/* ---------- formulário ---------- */
+
+label { display: block; font-weight: 500; font-size: 0.95rem; margin-bottom: 0.4rem; }
+
+input[type="text"] {
+  width: 100%;
+  font: 400 1rem var(--mono);
+  color: var(--ink);
+  background: var(--field);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.95rem 1rem;
+}
+
+#url { font-size: 1.05rem; padding-block: 1.1rem; }
+
+input::placeholder { color: var(--muted); opacity: 0.8; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.row { display: flex; gap: 1rem; align-items: flex-end; margin-top: 1.25rem; flex-wrap: wrap; }
+.alias { flex: 1 1 15rem; }
+
+.alias-field {
+  display: flex;
+  align-items: center;
+  background: var(--field);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.alias-field:focus-within { border-color: var(--ink); }
+.alias-field span { font: 400 0.9rem var(--mono); color: var(--muted); padding-left: 0.9rem; white-space: nowrap; }
+.alias-field input { border: 0; background: transparent; padding-left: 0.2rem; min-width: 0; }
+.alias-field input:focus-visible { outline: none; }
+.alias-field:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+button {
+  font: 800 1rem var(--sans);
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.95rem 1.6rem;
+  border: 2px solid var(--ink);
+  background: var(--marker);
+  color: #14283c;
+  transition: transform 0.12s ease;
+}
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.6; cursor: progress; transform: none; }
+
+button.secondary { background: transparent; color: var(--ink); padding: 0.7rem 1.2rem; }
+button.text {
+  border: 0; background: none; color: var(--muted); font-weight: 500;
+  padding: 0.3rem 0; text-decoration: underline; text-underline-offset: 3px;
+}
+
+.error { color: var(--danger); margin: 1rem 0 0; font-weight: 500; }
+
+/* ---------- resultado: o link longo "encolhe" até virar o curto ---------- */
+
+.result { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+
+.original {
+  font: 400 0.9rem var(--mono);
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.short-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+.short {
+  font: 500 clamp(1.2rem, 5vw, 1.9rem) var(--mono);
+  color: var(--ink);
+  text-decoration: none;
+  word-break: break-all;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat left 88% / 100% 0.45em;
+}
+
+.result.reveal .original { animation: collapse 0.7s cubic-bezier(.2, .7, .2, 1) both; transform-origin: left; }
+.result.reveal .short { animation: sweep 0.6s 0.35s cubic-bezier(.2, .7, .2, 1) both; }
+
+@keyframes collapse {
+  from { clip-path: inset(0 0 0 0); opacity: 1; }
+  to   { clip-path: inset(0 0 0 0); opacity: 0.85; letter-spacing: -0.06em; }
+}
+@keyframes sweep {
+  from { background-size: 0% 0.45em; }
+  to   { background-size: 100% 0.45em; }
+}
+
+/* ---------- histórico ---------- */
+
+.history { margin-top: 4rem; }
+.history-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+.empty { color: var(--muted); margin: 1rem 0; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+
+.item .code { font: 500 1.05rem var(--mono); color: var(--ink); text-decoration: none; }
+.item .code:hover { text-decoration: underline; }
+.item .target {
+  grid-column: 1;
+  font: 400 0.85rem var(--mono);
+  color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.item .clicks { grid-row: 1 / span 2; grid-column: 2; text-align: right; font-weight: 800; font-size: 1.8rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.item .clicks small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-top: 0.25rem; }
+
+.item .bars { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 4px; height: 2.2rem; margin-top: 0.6rem; }
+.item .bars span { flex: 1; background: var(--ink); min-height: 2px; border-radius: 1px; opacity: 0.85; }
+.item .bars span.zero { background: var(--line); opacity: 1; }
+
+.item .actions { grid-column: 1 / -1; display: flex; gap: 1rem; margin-top: 0.3rem; }
+
+footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 0 1.25rem 2rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .result.reveal .original, .result.reveal .short { animation: none; }
+  button { transition: none; }
+}
