@@ -17,7 +17,7 @@ Feito com **Node.js**, **Express**, **SQLite** (módulo nativo `node:sqlite`, se
 Requisitos: [Node.js](https://nodejs.org) 22.5 ou superior (recomendado: versão LTS atual).
 
 ```bash
-git clone https://github.com/SEU-USUARIO/encurtador-de-links.git
+git clone https://github.com/acsaintt/encurtador-de-links.git
 cd encurtador-de-links
 npm install
 npm start
